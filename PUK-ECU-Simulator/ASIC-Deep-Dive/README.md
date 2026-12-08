@@ -10,6 +10,11 @@
 - `THAI_NARRATION.md` — บทพูดเต็มของคลิป
 - `PUK-Signal-Fabric-Deep-Dive-Thai.mp4` — คลิปภาษาไทย 5:45 นาที, 1280×720
 
+## RTL prototype
+
+- [`rtl/puk_event_guard.sv`](rtl/puk_event_guard.sv) — FPGA proof-of-concept output guard
+- [`rtl/README.md`](rtl/README.md) — event contract, integration requirements, and validation status
+
 ## Scope
 
 เอกสารนี้เป็น design blueprint เท่านั้น ยังไม่มี RTL ที่ผ่าน synthesis, GDSII, silicon หรือ tapeout กับ TSMC ขั้นตอน EUV อธิบายการพิมพ์ pattern ลง wafer ทีละชั้น ไม่ใช่การประกอบชิปทั้งก้อนในเครื่องเดียว

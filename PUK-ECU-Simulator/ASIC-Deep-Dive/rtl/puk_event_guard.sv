@@ -58,14 +58,15 @@ module puk_event_guard #(
         arm_channel_in_range = (int'(arm_channel) < CHANNELS);
         arm_time_in_range = coverage_valid &&
                             (arm_epoch == active_epoch) &&
-                            (arm_tick >= tick_count) &&
+                            (arm_tick > tick_count) &&
                             (arm_tick <= covered_until);
         arm_guard_no_overflow =
             (arm_min_high_ticks == '0) ||
             (arm_min_high_ticks <= ({TICK_W{1'b1}} - arm_tick));
-        arm_ready = arm_channel_in_range &&
-                    !pending[arm_channel] &&
-                    !invalidate_valid;
+        if (arm_channel_in_range)
+            arm_ready = !pending[arm_channel] && !invalidate_valid;
+        else
+            arm_ready = 1'b0;
     end
 
     integer i;

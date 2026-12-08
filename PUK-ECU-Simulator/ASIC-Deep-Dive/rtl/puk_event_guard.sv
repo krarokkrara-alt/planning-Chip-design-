@@ -105,15 +105,6 @@ module puk_event_guard #(
                 signal_out      <= '0;
                 pending         <= '0;
                 min_high_active <= '0;
-            end else if (commit_valid) begin
-                if ((commit_epoch == active_epoch) &&
-                    (!coverage_valid || (commit_covered_until >= covered_until)) &&
-                    (commit_covered_until >= tick_count)) begin
-                    covered_until   <= commit_covered_until;
-                    coverage_valid <= 1'b1;
-                end else begin
-                    fault_protocol <= 1'b1;
-                end
             end else if (coverage_valid && (tick_count > covered_until)) begin
                 // Host stall/underrun is handled locally; outputs fail low.
                 fault_underrun  <= 1'b1;
@@ -122,6 +113,18 @@ module puk_event_guard #(
                 pending        <= '0;
                 min_high_active <= '0;
             end else begin
+                // Commit the next valid horizon without pausing event compares.
+                if (commit_valid) begin
+                    if ((commit_epoch == active_epoch) &&
+                        (!coverage_valid || (commit_covered_until >= covered_until)) &&
+                        (commit_covered_until >= tick_count)) begin
+                        covered_until   <= commit_covered_until;
+                        coverage_valid <= 1'b1;
+                    end else begin
+                        fault_protocol <= 1'b1;
+                    end
+                end
+
                 if (arm_valid && arm_ready) begin
                     if (arm_time_in_range && arm_guard_no_overflow &&
                         ((arm_value && (arm_min_high_ticks != '0)) ||
